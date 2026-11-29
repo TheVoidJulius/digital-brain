@@ -9,6 +9,12 @@ Digital Brain lets you capture, organize, and interact with your notes intellige
 ## ✨ Features
 
 - 📝 Create and manage notes in a second-brain style workspace
+- ✍️ Auto-saving editor with tags, favorites and a basic Markdown preview
+- 🔗 Link notes with `[[Note Title]]` and explore them in an interactive D3 graph view
+- 🔍 Search notes by title, content or tag from the sidebar
+- ⌨️ Command palette (`Ctrl+K` / `Cmd+K`) to create notes and jump between views
+- 🎨 Seven built-in themes (Midnight Purple, Cyberpunk, Oceanic, Aurora, Sunset, Terminal, Light)
+- 💾 Notes are stored locally in your browser (`localStorage`) — no backend needed
 - 🤖 AI-powered insights and Q&A using Google Gemini
 - ⚡ Blazing fast with Vite + React
 - 🌐 Deployable on Netlify in minutes
