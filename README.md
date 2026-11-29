@@ -46,13 +46,13 @@ npm install
 
 ### 3. Set Up Your Environment Variables
 
-Create a `.env` file in the root of the project:
+Copy the example env file in the root of the project:
 
 ```bash
-touch .env
+cp .env.example .env
 ```
 
-Then open it and add your Gemini API key:
+Then open `.env` and add your Gemini API key:
 
 ```env
 VITE_GEMINI_API_KEY=your_gemini_api_key_here
@@ -137,7 +137,8 @@ digital-brain/
 │   └── vite.svg
 ├── src/
 │   └── ...           # React components, pages, logic
-├── .env              # Your local API key (never commit this)
+├── .env.example      # Template for your local .env
+├── .env              # Your local API key (git-ignored, never commit this)
 ├── .gitignore
 ├── index.html
 ├── package.json
