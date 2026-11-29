@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useBrain } from "../context/BrainContext";
 import { useTheme, THEMES } from "../context/ThemeContext";
-import { Search, Plus, Trash2, Star, Clock, BrainCircuit, ChevronDown, ChevronRight, Settings, Palette } from "lucide-react";
+import { Search, Plus, Trash2, Star, Clock, BrainCircuit, ChevronDown, ChevronRight, Palette } from "lucide-react";
 
 export default function Sidebar({ activeView, setActiveView }) {
   const { filteredNotes, activeNote, setActiveNote, addNote, deleteNote, searchQuery, setSearchQuery, toggleFavorite } = useBrain();

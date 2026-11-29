@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Search, FileText, Command, X } from "lucide-react";
 import { useBrain } from "../context/BrainContext";
 
@@ -116,7 +116,7 @@ export default function CommandPalette({ isOpen, onClose, setActiveView }) {
         >
           {allItems.length === 0 ? (
             <div style={{ padding: "32px", textAlign: "center", color: "var(--text-muted)", fontSize: "14px" }}>
-              No results found for "{query}"
+              No results found for &quot;{query}&quot;
             </div>
           ) : (
             allItems.map((item, idx) => {
