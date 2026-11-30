@@ -1,11 +1,9 @@
 import { useState, useEffect, useRef } from "react";
 import { useBrain } from "../context/BrainContext";
-import { useToast } from "./Toast";
 import { Clock, Eye, Edit2, Tag, X, FileText } from "lucide-react";
 
 export default function NoteEditor() {
   const { activeNote, updateNote } = useBrain();
-  const { addToast } = useToast();
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [tags, setTags] = useState([]);

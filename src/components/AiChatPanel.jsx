@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useBrain } from "../context/BrainContext";
 import { useToast } from "./Toast";
-import { Send, Copy, Bot, Sparkles, Trash2, ArrowDown } from "lucide-react";
+import { Send, Copy, Bot, Sparkles, Trash2 } from "lucide-react";
 
 export default function AIChatPanel() {
   const { notes } = useBrain();
@@ -120,7 +120,7 @@ export default function AIChatPanel() {
             </div>
             <h3 style={{ fontSize: "20px", fontWeight: "600", marginBottom: "8px" }}>How can I help you today?</h3>
             <p style={{ color: "var(--text-muted)", fontSize: "14px", textAlign: "center", marginBottom: "32px", lineHeight: "1.6" }}>
-              I have access to your {notes.length} notes. I can help you summarize them, find hidden connections, or brainstorm new ideas based on what you've written.
+              I have access to your {notes.length} notes. I can help you summarize them, find hidden connections, or brainstorm new ideas based on what you&apos;ve written.
             </p>
             
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", width: "100%" }}>
