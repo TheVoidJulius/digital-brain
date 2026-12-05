@@ -19,26 +19,34 @@ export function BrainProvider({ children }) {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
-    const updated = [newNote, ...notes];
-    setNotes(updated);
-    saveNotes(updated);
+    // Functional updates: the editor's debounced autosave can fire from an older
+    // render, and building from a stale `notes` array would drop newer notes.
+    setNotes((prev) => {
+      const updated = [newNote, ...prev];
+      saveNotes(updated);
+      return updated;
+    });
     setActiveNote(newNote);
   };
 
   const updateNote = (id, changes) => {
-    const updated = notes.map((n) => 
-      n.id === id ? { ...n, ...changes, updatedAt: new Date().toISOString() } : n
-    );
-    setNotes(updated);
-    saveNotes(updated);
+    setNotes((prev) => {
+      const updated = prev.map((n) =>
+        n.id === id ? { ...n, ...changes, updatedAt: new Date().toISOString() } : n
+      );
+      saveNotes(updated);
+      return updated;
+    });
     setActiveNote((prev) => prev?.id === id ? { ...prev, ...changes, updatedAt: new Date().toISOString() } : prev);
   };
 
   const deleteNote = (id) => {
-    const updated = notes.filter((n) => n.id !== id);
-    setNotes(updated);
-    saveNotes(updated);
-    if (activeNote?.id === id) setActiveNote(null);
+    setNotes((prev) => {
+      const updated = prev.filter((n) => n.id !== id);
+      saveNotes(updated);
+      return updated;
+    });
+    setActiveNote((prev) => (prev?.id === id ? null : prev));
   };
 
   const toggleFavorite = (id) => {
