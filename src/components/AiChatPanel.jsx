@@ -177,7 +177,7 @@ export default function AIChatPanel() {
                     boxShadow: msg.role === "user" ? "var(--shadow-sm)" : "none"
                   }}>
                     {/* Basic parsing for markdown-like display */}
-                    <div dangerouslySetInnerHTML={{ __html: msg.content.replace(/\n/g, '<br/>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
+                    <div dangerouslySetInnerHTML={{ __html: msg.content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') }} />
                   </div>
                   
                   {msg.role === "assistant" && (
