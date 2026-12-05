@@ -62,6 +62,7 @@ export default function GraphView() {
       links.push(...getLinks(n));
       // Fallback for old manual links
       (n.links || []).forEach((linkedId) => {
+        if (!notes.some((m) => m.id === linkedId)) return;
         if (!links.some(l => l.source === n.id && l.target === linkedId)) {
            links.push({ source: n.id, target: linkedId });
         }
